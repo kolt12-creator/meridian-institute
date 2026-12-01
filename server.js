@@ -2,7 +2,7 @@ import express from "express";
 import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DatabaseSync } from "node:sqlite";
+import { createClient } from "@libsql/client";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +16,9 @@ const ADMIN_PASS = process.env.ADMIN_PASS || "ChangeMeBeforeProduction!2026";
 const SESSION_SECRET =
   process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 
+const TURSO_DATABASE_URL = process.env.TURSO_DATABASE_URL;
+const TURSO_AUTH_TOKEN = process.env.TURSO_AUTH_TOKEN;
+
 if (IS_PROD) {
   if (!process.env.ADMIN_PASS || ADMIN_PASS === "ChangeMeBeforeProduction!2026") {
     console.error("FATAL: Set a strong ADMIN_PASS environment variable in production.");
@@ -23,6 +26,10 @@ if (IS_PROD) {
   }
   if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
     console.error("FATAL: Set a 32+ character SESSION_SECRET in production.");
+    process.exit(1);
+  }
+  if (!TURSO_DATABASE_URL) {
+    console.error("FATAL: Set TURSO_DATABASE_URL in production.");
     process.exit(1);
   }
 }
@@ -68,23 +75,26 @@ app.use(
   })
 );
 
-// --- SQLite Database (outside public/) ---
-const db = new DatabaseSync(path.join(__dirname, "mihs.db"));
-db.exec("PRAGMA journal_mode = WAL;");
-db.exec("PRAGMA foreign_keys = ON;");
+// --- Turso (libSQL) Cloud SQLite Database ---
+const db = createClient({
+  url: TURSO_DATABASE_URL || "file:./mihs.db",
+  authToken: TURSO_AUTH_TOKEN
+});
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS inquiries (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    program TEXT NOT NULL,
-    study_mode TEXT NOT NULL,
-    notes TEXT DEFAULT '',
-    status TEXT DEFAULT 'New',
-    created_at TEXT DEFAULT (datetime('now'))
-  );
-`);
+async function initDb() {
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS inquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      full_name TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      program TEXT NOT NULL,
+      study_mode TEXT NOT NULL,
+      notes TEXT DEFAULT '',
+      status TEXT DEFAULT 'New',
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+  `);
+}
 
 // --- Exact 11 Programs & Study Mode Rules ---
 const HEALTH_SCIENCE_PROGRAMS = new Set([
@@ -285,12 +295,7 @@ const inquiryLimiter = rateLimit({
   keyPrefix: "inquiry"
 });
 
-const insertStmt = db.prepare(`
-  INSERT INTO inquiries (full_name, phone, program, study_mode, notes)
-  VALUES (?, ?, ?, ?, ?)
-`);
-
-app.post("/api/inquiries", verifySameOrigin, inquiryLimiter, (req, res) => {
+app.post("/api/inquiries", verifySameOrigin, inquiryLimiter, async (req, res) => {
   const body = req.body || {};
   const rawName = body.full_name ?? body.fullName;
   const rawMode = body.study_mode ?? body.studyMode;
@@ -332,34 +337,58 @@ app.post("/api/inquiries", verifySameOrigin, inquiryLimiter, (req, res) => {
       .json({ error: "Notes must be 500 characters or fewer." });
   }
 
-  const info = insertStmt.run(fullName, phone, program, studyMode, notes);
-  console.log(
-    `[NEW INQUIRY #${info.lastInsertRowid}] ${fullName} | ${phone} | ${program} (${studyMode})`
-  );
+  try {
+    const result = await db.execute({
+      sql: `
+        INSERT INTO inquiries (full_name, phone, program, study_mode, notes)
+        VALUES (?, ?, ?, ?, ?)
+      `,
+      args: [fullName, phone, program, studyMode, notes]
+    });
 
-  res.status(201).json({
-    ok: true,
-    message: "Admission inquiry submitted."
-  });
+    const rowId = result.lastInsertRowid ? String(result.lastInsertRowid) : "new";
+    console.log(
+      `[NEW INQUIRY #${rowId}] ${fullName} | ${phone} | ${program} (${studyMode})`
+    );
+
+    res.status(201).json({
+      ok: true,
+      message: "Admission inquiry submitted."
+    });
+  } catch (err) {
+    console.error("Database insert error:", err);
+    res.status(500).json({ error: "Could not save inquiry right now." });
+  }
 });
 
 // --- Protected Registrar Endpoints ---
-const listStmt = db.prepare(`
-  SELECT id, full_name, phone, program, study_mode, notes, status, created_at
-  FROM inquiries
-  ORDER BY id DESC
-  LIMIT 200
-`);
-
-app.get("/api/inquiries", requireAuth, (req, res) => {
-  const inquiries = listStmt.all();
-  res.json({ inquiries });
+app.get("/api/inquiries", requireAuth, async (req, res) => {
+  try {
+    const result = await db.execute(`
+      SELECT id, full_name, phone, program, study_mode, notes, status, created_at
+      FROM inquiries
+      ORDER BY id DESC
+      LIMIT 200
+    `);
+    res.json({ inquiries: result.rows });
+  } catch (err) {
+    console.error("Database read error:", err);
+    res.status(500).json({ error: "Could not load inquiries." });
+  }
 });
 
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`Secure Meridian server running at http://localhost:${PORT}`);
+async function startServer() {
+  await initDb();
+  app.listen(PORT, () => {
+    console.log(`Secure Meridian server running at http://localhost:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error("Failed to start server:", err);
+  process.exit(1);
 });

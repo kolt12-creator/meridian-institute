@@ -2,12 +2,15 @@
   "name": "meridian-institute",
   "version": "1.0.0",
   "type": "module",
-  "dependencies": {
-    "express": "^4.19.2"
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
   },
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "express": "^4.21.0"
   }
 }
-
-

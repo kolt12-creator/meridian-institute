@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Registrar Portal — Meridian Institute of Health Sciences</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f7f5; color: #0f172a; margin: 0; padding: 1.5rem; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+    input, button { padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    button { background: #0f5132; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #475569; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.65rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; }
+    #msg { margin-top: 0.6rem; font-size: 0.9rem; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Meridian Institute — Registrar Portal</h2>
+
+    <div class="card" id="loginCard">
+      <div class="row">
+        <input id="user" placeholder="Registrar username" autocomplete="username" />
+        <input id="pass" type="password" placeholder="Registrar password" autocomplete="current-password" />
+        <button id="loginBtn" type="button">Sign In</button>
+      </div>
+      <div id="msg"></div>
+    </div>
+
+    <div class="card" id="dataCard" hidden>
+      <div class="row" style="justify-content: space-between;">
+        <strong>Submitted Admission Inquiries</strong>
+        <div class="row">
+          <button id="refreshBtn" class="secondary" type="button">Refresh</button>
+          <button id="logoutBtn" class="secondary" type="button">Sign Out</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Phone / WhatsApp</th>
+              <th>Diploma Program</th>
+              <th>Mode</th>
+              <th>Notes</th>
+              <th>Submitted (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginCard = document.getElementById("loginCard");
+    const dataCard = document.getElementById("dataCard");
+    const msg = document.getElementById("msg");
+    const tbody = document.getElementById("tbody");
+
+    function addCell(tr, text) {
+      const td = document.createElement("td");
+      td.textContent = text ?? "";
+      tr.appendChild(td);
+    }
+
+    async function loadInquiries() {
+      const res = await fetch("/api/inquiries", { credentials: "same-origin" });
+      if (!res.ok) {
+        loginCard.hidden = false;
+        dataCard.hidden = true;
+        return;
+      }
+      const data = await res.json();
+      loginCard.hidden = true;
+      dataCard.hidden = false;
+      tbody.innerHTML = "";
+
+      for (const row of data.inquiries || []) {
+        const tr = document.createElement("tr");
+        addCell(tr, row.id);
+        addCell(tr, row.full_name);
+        addCell(tr, row.phone);
+        addCell(tr, row.program);
+        addCell(tr, row.study_mode);
+        addCell(tr, row.notes);
+        addCell(tr, row.created_at);
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      msg.textContent = "";
+      const username = document.getElementById("user").value.trim();
+      const password = document.getElementById("pass").value;
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        msg.textContent = data.error || "Sign-in failed.";
+        return;
+      }
+      document.getElementById("pass").value = "";
+      await loadInquiries();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadInquiries);
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      tbody.innerHTML = "";
+      loginCard.hidden = false;
+      dataCard.hidden = true;
+    });
+
+    loadInquiries();
+  </script>
+</body>
+</html>

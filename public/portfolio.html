@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Institute of Health Sciences — Dec 2026 Intake • Juba</title>
+  <style>
+    :root {
+      --green-900: #06281e;
+      --green-800: #0b3b2c;
+      --green-700: #0f5132;
+      --green-600: #146c43;
+      --green-500: #198754;
+      --green-400: #34d399;
+      --green-300: #6ee7b7;
+      --green-100: #d1e7dd;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--green-500), var(--green-400));
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Top Navigation */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    header.topbar.scrolled {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      border-bottom-color: #cbd5e1;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-left svg {
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .brand-left:hover svg {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--green-600);
+      text-transform: uppercase;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    nav.nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      padding: 0.2rem 0;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    nav.nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--green-600);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    nav.nav-links a:hover {
+      color: var(--green-700);
+    }
+
+    nav.nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .saved-pill {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .saved-pill:hover {
+      border-color: var(--green-600);
+      background: #f0fdf4;
+      transform: translateY(-1px);
+    }
+
+    .saved-pill:active,
+    .saved-pill.bump {
+      transform: scale(0.95);
+    }
+
+    .apply-pill {
+      background: var(--green-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 108, 67, 0.22);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .apply-pill:hover {
+      background: var(--green-700);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 18px rgba(20, 108, 67, 0.3);
+    }
+
+    .apply-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* Hero Section */
+    section.hero {
+      background: radial-gradient(circle at 15% 20%, #14533b 0%, #07291e 55%, #041812 100%);
+      color: #ffffff;
+      padding: 3.75rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroEnter 0.7s var(--ease-out) forwards;
+    }
+
+    .hero-stagger:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intake-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(25, 135, 84, 0.25);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-400);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+      }
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-300);
+    }
+
+    .hero p.lead {
+      margin: 0 0 1.6rem;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 56ch;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary-light {
+      background: var(--green-500);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(25, 135, 84, 0.35);
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .btn-primary-light:hover {
+      background: #15995c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(25, 135, 84, 0.45);
+    }
+
+    .btn-primary-light:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-decoration: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .btn-secondary-dark:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Upgraded Crest Showcase Card */
+    .crest-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(52, 211, 153, 0.22), transparent 62%),
+        linear-gradient(155deg, rgba(16, 68, 50, 0.92), rgba(5, 31, 22, 0.96));
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s var(--ease-out), box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    }
+
+    .crest-card:hover {
+      border-color: rgba(110, 231, 183, 0.52);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.5),
+        0 0 36px rgba(25, 135, 84, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .crest-badge-float {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatBadge 4.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .crest-card:hover .crest-badge-float {
+      animation-duration: 3.2s;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% {
+        transform: translateY(4px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .crest-shadow {
+      width: 84px;
+      height: 12px;
+      margin: 0.45rem auto 0.65rem;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
+      animation: floatShadow 4.4s ease-in-out infinite;
+    }
+
+    @keyframes floatShadow {
+      0%, 100% {
+        transform: scale(1.04);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(0.82);
+        opacity: 0.45;
+      }
+    }
+
+    .crest-card .mc-title {
+      margin: 0.15rem 0 0.25rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .crest-card .mc-sub {
+      margin: 0;
+      font-size: 0.83rem;
+      color: #a7f3d0;
+    }
+
+    /* Section Headers & School Cards */
+    section.block {
+      padding: 3.75rem 1.25rem;
+    }
+
+    .section-tag {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--green-600);
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    h2.section-heading {
+      margin: 0 0 0.6rem;
+      text-align: center;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    p.section-desc {
+      margin: 0 auto 2rem;
+      text-align: center;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .schools-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .school-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .school-card:hover {
+      transform: translateY(-4px);
+      border-color: #86efac;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    .school-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .school-top h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .fee-label {
+      color: var(--green-600);
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .school-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1.5px);
+      border-color: var(--green-600);
+    }
+
+    .tab-btn.active {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(20, 108, 67, 0.22);
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .program-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      border-color: #6ee7b7;
+      box-shadow: 0 16px 32px rgba(15, 41, 66, 0.08);
+    }
+
+    .prog-school {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--green-600);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .prog-fee {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-bottom: 0.4rem;
+    }
+
+    .prog-title {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .prog-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .prog-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .action-btn {
+      color: var(--green-600);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.35rem;
+      border-radius: 6px;
+      transition: transform 0.2s var(--ease-spring), color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .action-btn:hover {
+      color: var(--green-900);
+      background: #ecfdf5;
+      transform: translateX(2px);
+    }
+
+    .action-btn.saved-active {
+      color: var(--green-700);
+      background: #d1e7dd;
+    }
+
+    /* Structure Cards */
+    .structure-band {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      border-color: #86efac;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--green-600);
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Admissions & Inquiry */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-panel {
+      background: linear-gradient(160deg, var(--green-800), var(--green-900));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 16px 32px rgba(6, 40, 30, 0.16);
+    }
+
+    .info-panel h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .info-panel p.intro {
+      margin: 0 0 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .form-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--ink);
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .field input:hover,
+    .field select:hover,
+    .field textarea:hover {
+      border-color: #94a3b8;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(20, 108, 67, 0.16);
+    }
+
+    .mode-hint {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-700);
+    }
+
+    .submit-full {
+      width: 100%;
+      background: var(--green-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(20, 108, 67, 0.24);
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .submit-full:hover {
+      background: var(--green-700);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(20, 108, 67, 0.32);
+    }
+
+    .submit-full:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--green-100);
+      color: var(--green-800);
+    }
+
+    .feedback.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: #061812;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.3rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-stagger,
+      .reveal,
+      .dot-live,
+      .crest-badge-float,
+      .crest-shadow {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-left">
+        <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#0f5132" />
+          <path d="M24 10 L36 15 V25 C36 32.5 30.8 37.5 24 40 C17.2 37.5 12 32.5 12 25 V15 Z" fill="#ffffff" />
+          <rect x="21.5" y="18" width="5" height="14" rx="1.5" fill="#146c43" />
+          <rect x="17" y="22.5" width="14" height="5" rx="1.5" fill="#146c43" />
+        </svg>
+        <div>
+          <div class="brand-title">Meridian Institute of Health Sciences</div>
+          <div class="brand-sub">DEC. 2026 INTAKE • JUBA</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top">Home</a>
+        <a href="#programs">Diploma Programs</a>
+        <a href="#structure">Study Modes</a>
+        <a href="#admissions">Admissions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="saved-pill" id="savedBtn">Saved: ( <span id="savedCount">0</span> )</button>
+        <a href="#admissions" class="apply-pill">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-stagger">
+        <div class="intake-badge"><span class="dot-live"></span> APPLICATIONS OPEN • DECEMBER 2026 INTAKE</div>
+        <h1>Three-Year Diploma Programs for <em>Health</em> &amp; <em>Development</em></h1>
+        <p class="lead">
+          Meridian College invites applications for the December 2026 intake. All diploma programs run for three years (six semesters) across the School of Health Sciences and the School of Social Sciences and Development.
+        </p>
+        <div class="hero-btns">
+          <a href="#admissions" class="btn-primary-light">Apply for Dec. 2026 Intake</a>
+          <a href="#programs" class="btn-secondary-dark">View All 11 Diplomas</a>
+        </div>
+      </div>
+
+      <div class="crest-card hero-stagger">
+        <div class="crest-badge-float">
+          <svg width="112" height="122" viewBox="0 0 110 120" aria-label="Meridian College Shield Emblem">
+            <path d="M55 8 L94 22 V58 C94 84 77.5 102.5 55 112 C32.5 102.5 16 84 16 58 V22 Z" fill="#146c43" stroke="#6ee7b7" stroke-width="2.5" />
+            <path d="M55 16 L86 27 V57 C86 78.5 72.5 93.5 55 101.5 C37.5 93.5 24 78.5 24 57 V27 Z" fill="#ffffff" />
+            <text x="55" y="54" text-anchor="middle" font-size="24" font-weight="900" fill="#146c43">MC</text>
+            <rect x="33" y="64" width="44" height="16" rx="4" fill="#146c43" />
+            <text x="55" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">MERIDIAN</text>
+          </svg>
+        </div>
+        <div class="crest-shadow" aria-hidden="true"></div>
+        <div class="mc-title">MERIDIAN COLLEGE</div>
+        <p class="mc-sub">Knowledge That Serves • 3 Years (6 Semesters)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="programs">
+    <div class="container">
+      <span class="section-tag reveal">DECEMBER 2026 INTAKE • 3 YEARS (SIX SEMESTERS)</span>
+      <h2 class="section-heading reveal">Schools &amp; Diploma Programs</h2>
+      <p class="section-desc reveal">
+        All diploma programs below run for three years (six semesters). Filter by school to compare fees and study modes.
+      </p>
+
+      <div class="schools-row">
+        <div class="school-card reveal">
+          <div class="school-top">
+            <h3>School of Health Sciences</h3>
+            <span class="fee-label">USD 300 / semester</span>
+          </div>
+          <div class="school-meta">Mode of study: Face-to-face • 6 Diplomas • 3 Years (6 Semesters)</div>
+        </div>
+
+        <div class="school-card reveal">
+          <div class="school-top">
+            <h3>School of Social Sciences and Development</h3>
+            <span class="fee-label">USD 150 / semester</span>
+          </div>
+          <div class="school-meta">Mode of study: Virtual or face-to-face • 5 Diplomas • 3 Years (6 Semesters)</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs reveal" id="filterTabs">
+        <button type="button" class="tab-btn active" data-filter="ALL">All Diplomas (11)</button>
+        <button type="button" class="tab-btn" data-filter="HEALTH">School of Health Sciences (USD 300/sem)</button>
+        <button type="button" class="tab-btn" data-filter="SOCIAL">School of Social Sciences &amp; Development (USD 150/sem)</button>
+      </div>
+
+      <div class="programs-grid" id="programsGrid"></div>
+    </div>
+  </section>
+
+  <section class="block structure-band" id="structure">
+    <div class="container">
+      <span class="section-tag reveal">PROGRAM STRUCTURE</span>
+      <h2 class="section-heading reveal">Clear Semesters, Transparent Fees</h2>
+      <p class="section-desc reveal">Every diploma runs for three years (six semesters) with clear tuition per semester.</p>
+
+      <div class="structure-grid">
+        <div class="stat-box reveal">
+          <div class="stat-num">6 Semesters</div>
+          <div class="stat-sub">Three-Year Diploma Duration</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">USD 300</div>
+          <div class="stat-sub">Health Sciences / Semester (Face-to-face)</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">USD 150</div>
+          <div class="stat-sub">Social Sciences &amp; Dev / Semester (Virtual or Face-to-face)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="admissions">
+    <div class="container">
+      <span class="section-tag reveal">HOW TO APPLY • DECEMBER 2026 INTAKE</span>
+      <h2 class="section-heading reveal">Admissions &amp; Inquiry</h2>
+      <p class="section-desc reveal">Submit your inquiry below or reach out to the Office of the Academic Registrar in Juba.</p>
+
+      <div class="inquiry-grid">
+        <div class="info-panel reveal">
+          <h3>December 2026 Intake</h3>
+          <p class="intro">Apply online via mihs.edu.ss or visit the Office of the Academic Registrar.</p>
+
+          <div class="info-item">
+            <span>✓</span>
+            <div><strong>School of Health Sciences:</strong> USD 300 / semester (face-to-face)</div>
+          </div>
+          <div class="info-item">
+            <span>✓</span>
+            <div><strong>School of Social Sciences &amp; Development:</strong> USD 150 / semester (virtual or face-to-face)</div>
+          </div>
+          <div class="info-item">
+            <span>✓</span>
+            <div>All diploma programs run for 3 years (6 semesters)</div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.16); margin: 1.25rem 0;" />
+
+          <div class="info-item">
+            <span>📍</span>
+            <div><strong>Main Campus:</strong> Eden Residential Area, off Referendum Road, Juba</div>
+          </div>
+          <div class="info-item">
+            <span>📞</span>
+            <div><strong>WhatsApp:</strong> +211 919 901 990</div>
+          </div>
+          <div class="info-item">
+            <span>✉️</span>
+            <div><strong>Email:</strong> meridiancollege.ssd@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="form-panel reveal">
+          <form id="inquiryForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="full_name" type="text" placeholder="Karl Hary" required />
+              </div>
+              <div class="field">
+                <label for="phoneNumber">Phone / WhatsApp</label>
+                <input id="phoneNumber" name="phone" type="text" placeholder="+211 919 901 990" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="programSelect">Diploma Program (Dec. 2026 Intake)</label>
+              <select id="programSelect" name="program" required></select>
+            </div>
+
+            <div class="field">
+              <label for="studyMode">Preferred Mode of Study</label>
+              <select id="studyMode" name="study_mode">
+                <option value="Face-to-face">Face-to-face</option>
+                <option value="Virtual">Virtual</option>
+              </select>
+              <small id="modeHint" class="mode-hint"></small>
+            </div>
+
+            <div class="field">
+              <label for="notes">Notes / Questions</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Questions about intake, requirements, or registrar office visit..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-full">Submit Admission Inquiry</button>
+            <div id="feedbackBox" class="feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Meridian Institute of Health Sciences • Eden Residential Area, off Referendum Road, Juba • South Sudan
+  </footer>
+
+  <script>
+    const DIPLOMAS = [
+      {
+        id: "clinical-medicine",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Clinical Medicine and Public Health",
+        desc: "Clinical assessment, diagnosis, primary care, and community health practice.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "nursing",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Nursing",
+        desc: "Patient care, nursing fundamentals, clinical procedures, and health service delivery.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "pharmacy",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Pharmacy",
+        desc: "Pharmacology, safe dispensing, medication management, and pharmaceutical care.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "lab-sciences",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Medical Laboratory Sciences",
+        desc: "Laboratory diagnostics, specimen analysis, microbiology, and clinical testing workflows.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "nutrition-dietetics",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Nutrition and Dietetics (DL)",
+        desc: "Nutritional assessment, therapeutic diets, food security, and community nutrition.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "public-health-dl",
+        group: "HEALTH",
+        schoolLabel: "SCHOOL OF HEALTH SCIENCES",
+        feeLabel: "USD 300 / semester",
+        title: "Diploma in Public Health (DL)",
+        desc: "Epidemiology, disease prevention, health promotion, and population health programs.",
+        meta: "3 Years (6 Semesters) • Face-to-face"
+      },
+      {
+        id: "project-planning",
+        group: "SOCIAL",
+        schoolLabel: "SOCIAL SCIENCES & DEVELOPMENT",
+        feeLabel: "USD 150 / semester",
+        title: "Diploma in Project Planning and Management",
+        desc: "Project design, budgeting, scheduling, implementation, and community project delivery.",
+        meta: "3 Years (6 Semesters) • Virtual or face-to-face"
+      },
+      {
+        id: "social-work",
+        group: "SOCIAL",
+        schoolLabel: "SOCIAL SCIENCES & DEVELOPMENT",
+        feeLabel: "USD 150 / semester",
+        title: "Diploma in Social Work and Development",
+        desc: "Community support, social policy, advocacy, and vulnerable population assistance.",
+        meta: "3 Years (6 Semesters) • Virtual or face-to-face"
+      },
+      {
+        id: "climate-change",
+        group: "SOCIAL",
+        schoolLabel: "SOCIAL SCIENCES & DEVELOPMENT",
+        feeLabel: "USD 150 / semester",
+        title: "Diploma in Climate Change and Disaster Risk Management",
+        desc: "Hazard assessment, resilience planning, environmental adaptation, and emergency readiness.",
+        meta: "3 Years (6 Semesters) • Virtual or face-to-face"
+      },
+      {
+        id: "procurement-logistics",
+        group: "SOCIAL",
+        schoolLabel: "SOCIAL SCIENCES & DEVELOPMENT",
+        feeLabel: "USD 150 / semester",
+        title: "Diploma in Procurement and Logistics Management",
+        desc: "Supply chain coordination, sourcing, inventory control, and distribution operations.",
+        meta: "3 Years (6 Semesters) • Virtual or face-to-face"
+      },
+      {
+        id: "monitoring-evaluation",
+        group: "SOCIAL",
+        schoolLabel: "SOCIAL SCIENCES & DEVELOPMENT",
+        feeLabel: "USD 150 / semester",
+        title: "Diploma in Monitoring & Evaluation",
+        desc: "Indicator tracking, data collection, impact reporting, and program performance review.",
+        meta: "3 Years (6 Semesters) • Virtual or face-to-face"
+      }
+    ];
+
+    const programsGrid = document.getElementById("programsGrid");
+    const filterTabs = document.getElementById("filterTabs");
+    const programSelect = document.getElementById("programSelect");
+    const studyModeSelect = document.getElementById("studyMode");
+    const modeHint = document.getElementById("modeHint");
+    const savedBtn = document.getElementById("savedBtn");
+    const savedCountEl = document.getElementById("savedCount");
+    const inquiryForm = document.getElementById("inquiryForm");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const scrollProgress = document.getElementById("scrollProgress");
+    const topbar = document.getElementById("topbar");
+
+    let savedIds = [];
+    try {
+      savedIds = JSON.parse(localStorage.getItem("mihs_saved_diplomas") || "[]");
+    } catch {
+      savedIds = [];
+    }
+
+    function isHealthProgram(title) {
+      const found = DIPLOMAS.find((d) => d.title === title);
+      return found ? found.group === "HEALTH" : false;
+    }
+
+    function syncStudyModeRule() {
+      const selectedTitle = programSelect.value;
+      const healthOnly = isHealthProgram(selectedTitle);
+      const virtualOption = Array.from(studyModeSelect.options).find(
+        (opt) => opt.value === "Virtual"
+      );
+
+      if (healthOnly) {
+        studyModeSelect.value = "Face-to-face";
+        if (virtualOption) virtualOption.disabled = true;
+        modeHint.textContent =
+          "School of Health Sciences programs are offered strictly Face-to-face.";
+      } else {
+        if (virtualOption) virtualOption.disabled = false;
+        modeHint.textContent =
+          "School of Social Sciences & Development programs allow Virtual or Face-to-face study.";
+      }
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    function observeReveals() {
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+        revealObserver.observe(el);
+      });
+    }
+
+    function updateSavedCounter(animate = false) {
+      savedCountEl.textContent = String(savedIds.length);
+      if (animate) {
+        savedBtn.classList.remove("bump");
+        void savedBtn.offsetWidth;
+        savedBtn.classList.add("bump");
+      }
+    }
+
+    function renderDiplomas(filter = "ALL") {
+      const list = filter === "ALL" ? DIPLOMAS : DIPLOMAS.filter((d) => d.group === filter);
+      programsGrid.innerHTML = list
+        .map((d, idx) => {
+          const isSaved = savedIds.includes(d.id);
+          const delayMs = Math.min(idx * 45, 270);
+          return `
+            <article class="program-card reveal" style="transition-delay: ${delayMs}ms">
+              <div>
+                <div class="prog-school">${d.schoolLabel}</div>
+                <div class="prog-fee">${d.feeLabel}</div>
+                <h3 class="prog-title">${d.title}</h3>
+                <p class="prog-desc">${d.desc}</p>
+              </div>
+              <div class="prog-footer">
+                <span>${d.meta}</span>
+                <span style="display:flex; gap:0.5rem; align-items:center;">
+                  <button type="button" class="action-btn ${isSaved ? "saved-active" : ""}" data-save="${d.id}">${isSaved ? "Saved ✓" : "Save"}</button>
+                  <button type="button" class="action-btn" data-apply="${d.title}">Apply →</button>
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      observeReveals();
+      requestAnimationFrame(() => {
+        programsGrid.querySelectorAll(".program-card").forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            card.classList.add("is-visible");
+          }
+        });
+      });
+    }
+
+    function populateDropdown() {
+      programSelect.innerHTML = DIPLOMAS.map(
+        (d) => `<option value="${d.title}">${d.title} (${d.feeLabel})</option>`
+      ).join("");
+    }
+
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+      topbar.classList.toggle("scrolled", scrollTop > 12);
+    }
+
+    window.addEventListener("scroll", updateScrollEffects, { passive: true });
+
+    programSelect.addEventListener("change", syncStudyModeRule);
+    studyModeSelect.addEventListener("change", () => {
+      if (isHealthProgram(programSelect.value) && studyModeSelect.value === "Virtual") {
+        studyModeSelect.value = "Face-to-face";
+      }
+    });
+
+    filterTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      filterTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderDiplomas(btn.dataset.filter);
+    });
+
+    programsGrid.addEventListener("click", (e) => {
+      const saveBtn = e.target.closest("[data-save]");
+      if (saveBtn) {
+        const id = saveBtn.dataset.save;
+        if (savedIds.includes(id)) {
+          savedIds = savedIds.filter((item) => item !== id);
+        } else {
+          savedIds.push(id);
+        }
+        try {
+          localStorage.setItem("mihs_saved_diplomas", JSON.stringify(savedIds));
+        } catch {}
+        updateSavedCounter(true);
+        const activeFilter = document.querySelector(".tab-btn.active")?.dataset.filter || "ALL";
+        renderDiplomas(activeFilter);
+        return;
+      }
+
+      const applyBtn = e.target.closest("[data-apply]");
+      if (applyBtn) {
+        programSelect.value = applyBtn.dataset.apply;
+        syncStudyModeRule();
+        document.getElementById("admissions").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => document.getElementById("fullName").focus(), 450);
+      }
+    });
+
+    savedBtn.addEventListener("click", () => {
+      document.getElementById("programs").scrollIntoView({ behavior: "smooth" });
+    });
+
+    inquiryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+
+      if (isHealthProgram(programSelect.value) && studyModeSelect.value !== "Face-to-face") {
+        feedbackBox.className = "feedback err";
+        feedbackBox.textContent = "School of Health Sciences programs are strictly Face-to-face.";
+        return;
+      }
+
+      const payload = {
+        full_name: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phoneNumber").value.trim(),
+        program: programSelect.value,
+        study_mode: studyModeSelect.value,
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      try {
+        const res = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not submit inquiry.");
+
+        inquiryForm.reset();
+        syncStudyModeRule();
+        feedbackBox.className = "feedback ok";
+        feedbackBox.textContent = "Admission inquiry submitted.";
+      } catch (err) {
+        feedbackBox.className = "feedback err";
+        feedbackBox.textContent =
+          err.message === "Failed to fetch"
+            ? "Could not reach /api/inquiries. Start your backend server with `node server.js` and open http://localhost:3000."
+            : err.message;
+      }
+    });
+
+    updateSavedCounter(false);
+    populateDropdown();
+    syncStudyModeRule();
+    renderDiplomas("ALL");
+    observeReveals();
+    updateScrollEffects();
+  </script>
+</body>
+</html>

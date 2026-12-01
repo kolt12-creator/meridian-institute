@@ -1,0 +1,6 @@
+node_modules/
+mihs.db
+mihs.db-wal
+mihs.db-shm
+.env
+.env.*
